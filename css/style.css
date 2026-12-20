@@ -1,0 +1,50 @@
+body {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI";
+  line-height: 1.8;
+}
+a { 
+  color: #0a58ca;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 2rem;
+}
+.site-title {
+  font-weight: bold;
+  text-decoration: none;
+  color: inherit;
+}
+.lang-switch a, .lang-switch span {
+  margin-left: 0.75rem;
+}
+.lang-switch .current {
+  color: #666;
+}
+
+.post-date {
+  color: #666;
+  font-size: 0.9rem;
+}
+.post-list {
+  list-style: none;
+  padding: 0;
+}
+.post-list li {
+  margin: 0.5rem 0;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding: 1rem 0;
+  border-top: 1px solid #ddd;
+  font-size: 0.9rem;
+  color: #666;
+}

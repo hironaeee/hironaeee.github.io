@@ -1,0 +1,30 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ site.title }}</title>
+  <script>
+    const supported = {{ site.data.languages | map: "code" | jsonify }};
+    const langs = navigator.languages || [navigator.language || "en"];
+    let target = "en";
+    for (const lang of langs) {
+      const code = (lang || "").toLowerCase().split("-")[0];   // "ja-JP" → "ja"
+      if (supported.includes(code)) { target = code; break; }
+    }
+    location.replace("{{ '/' | relative_url }}" + target + "/");
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url={{ '/en/' | relative_url }}">
+  </noscript>
+</head>
+<body>
+  <p>
+  {% for l in site.data.languages %}
+    <a href="{{ '/' | append: l.code | append: '/' | relative_url }}">{{ l.name }}</a>
+  {% endfor %}
+  </p>
+</body>
+</html>

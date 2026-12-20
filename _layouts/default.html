@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% assign lang = page.lang | default: site.kang %}
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/css/style.css' | relative_url }}"
+</head>
+<body>
+  <header class="header">
+    <a class="site-title" href="{{ '/' | append: lang | append: '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="lang-switch">
+      {% for l in site.data.languages %}
+        {% if l.code == lang %}
+          <span class="current">{{ l.name }}</span>
+        {% else %}
+          {% assign translation = nil %}
+          {% if page.ref %}
+            {% assign translation = site.posts | where: "ref", page.ref | where: "lang", l.code | first %}
+            {% unless translation %}{% assign translation = site.pages | where: "ref", page.ref | where: "lang", l.code | first %}{% endunless %}
+          {% endif %}
+          {% if translation %}
+            {% assign href = translation.url %}
+          {% else %}
+            {% assign href = '/' | append: l.code | append: '/' %}
+          {% endif %}
+          <a href="{{ href | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.name }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    <a href="{{ '/nas-backup/' | relative_url }}">NAS Backup</a>
+    <a href="{{ '/privacy.html' | relative_url }}">Privacy</a>
+    <a href="{{ '/terms.html' | relative_url }}">Terms</a>
+    <a href="{{ '/feed.xml' | relative_url }}">Feed</a>
+  </footer>
+</body>
+</html>

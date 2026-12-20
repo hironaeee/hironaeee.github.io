@@ -1,0 +1,36 @@
+title: hironaeee's blog
+description: Notes on home NAS and development environments
+lang: en
+timezone: Asia/Tokyo
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      lang: en
+  - scope:
+      path: "ja"
+    values:
+      lang: ja
+  - scope:
+      path: "en"
+      type: posts
+    values:
+      layout: post
+      lang: en
+      permalink: /en/:year/:month/:day/:title/
+  - scope:
+      path: "ja"
+      type: posts
+    values:
+      layout: post
+      lang: ja
+      permalink: /ja/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
